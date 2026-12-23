@@ -1,6 +1,6 @@
 {
   "name": "aplikasi-hpp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Aplikasi HPP, stok, dan harga jual untuk usaha makanan dan minuman",
   "scripts": {
     "www": "node skrip/siapkan-www.mjs",

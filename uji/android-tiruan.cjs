@@ -96,7 +96,15 @@ const JENIS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 
   // Harga bahan naik memberi tahu menu yang labanya turun, lalu harga jual bisa disesuaikan.
   await ke('belanja'); await S(() => { S.bahan.find((b) => b.id === 'anzsusu').contoh = false });
-  await p.click('#p-anzsusu'); await p.fill('#i-harga', '24000'); await p.click('#simpan-beli'); await p.waitForTimeout(300);
+  await gambar('5-belanja');
+  await p.click('#bp-anzsusu'); await p.fill('#bh-anzsusu', '24000'); await p.click('#bp-anzkopi'); await p.click('#bp-anzkopi');
+  await p.fill('#cari', 'Gula aren'); await p.click('#b-baru'); await gambar('5-bahan-baru'); await p.fill('#i-harga', '30000'); await p.click('#i-ok'); await p.waitForTimeout(500); await gambar('5-keranjang');
+  assert.match(await p.textContent('#o-total'), /414\.000/); await p.click('#simpan-beli'); await p.waitForTimeout(500); await gambar('5-riwayat');
+  assert.deepEqual(await S(() => [S.beli.length, S.bahan.find((b) => b.nama === 'Gula aren').stok, S.bahan.find((b) => b.id === 'anzkopi').stok, S.bahan.find((b) => b.id === 'anzsusu').harga]), [3, 1, 2, 24000]);
+  // "Beli lagi" mengisi keranjang dari belanja lama; mengurangi sampai nol mengeluarkan bahan.
+  await p.click('[data-a=ulangi]'); await p.waitForTimeout(400); assert.match(await p.textContent('#o-total'), /414\.000/);
+  for (const n of ['anzkopi', 'anzkopi', 'anzsusu']) await p.click(`[data-a=beliGeser][data-i=${n}][data-v="-1"]`);
+  await p.locator('.brg[data-on] [data-v="-1"]').click(); assert(await p.isHidden('#keranjang'), 'keranjang kosong'); await p.waitForTimeout(300);
   await ke('menu'); assert.match(await p.textContent('main'), /Laba 24 menu turun/); await gambar('3-menu-naik');
   await ke('kabar'); await gambar('3-kabar');
   const sebelumNaik = await S(() => S.produk[0].harga);
