@@ -6,8 +6,8 @@ Aplikasi Android untuk menghitung HPP, stok, dan harga jual usaha makanan dan mi
 
 | Folder | Isi |
 | --- | --- |
-| `web/` | Tampilan (`index.html`), semua rumus (`hitung.js`), dan gambar kota (`kota.svg`). Bisa dibuka langsung di browser. |
-| `src/` | Bagian khusus Android: SQLite, tombol Kembali, bilah status, dan huruf. |
+| `web/` | Tampilan (`index.html`), semua rumus (`hitung.js`), contoh resep (`contoh.js`), pembuat Excel dan PDF (`ekspor.js`), dan gambar kota (`kota.svg`). Bisa dibuka langsung di browser. |
+| `src/` | Bagian khusus Android: SQLite, cadangan otomatis, menu Bagikan, tombol Kembali, bilah status, dan huruf. |
 | `skrip/` | Menyusun `web/` dan `src/` menjadi `www/`, yang dimasukkan ke aplikasi. |
 | `android/` | Proyek Android dari Capacitor. |
 | `uji/` | Uji rumus dan uji aplikasi di Chrome dengan SQLite tiruan. |
@@ -23,6 +23,10 @@ npm run apk
 ```
 
 Hasilnya ada di `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+## Cadangan data
+
+Setiap ada perubahan, aplikasi menulis satu file cadangan per hari ke folder `Dokumen/HPP` di HP dan menyimpan tujuh file terakhir. Folder itu tidak ikut terhapus saat aplikasi dicopot. Android 10 ke bawah perlu izin menyimpan file.
 
 ## Mengganti nama
 
