@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerbang Dwara: ikon aplikasi dan layar pembuka Android. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="19" android:translateY="19" android:scaleX="1.25" android:scaleY="1.25">
+        <path android:fillColor="#F7F2E8" android:pathData="M14 46V24A14 14 0 0 1 42 24V46Z" />
+        <path android:fillColor="#E0A93B" android:pathData="M22 46V36A6 6 0 0 1 34 36V46Z" />
+    </group>
+</vector>

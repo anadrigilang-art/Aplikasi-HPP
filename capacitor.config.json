@@ -1,0 +1,10 @@
+{
+  "appId": "com.dwaradigital.hpp.uji",
+  "appName": "HPP Harga Jual",
+  "webDir": "www",
+  "backgroundColor": "#17161f",
+  "plugins": {
+    "CapacitorSQLite": { "androidIsEncryption": false },
+    "SystemBars": { "insetsHandling": "native" }
+  }
+}
